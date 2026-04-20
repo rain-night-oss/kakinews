@@ -1,0 +1,22 @@
+server: 
+  port: 9004
+spring: 
+  application:  
+    name: kakinews-gathering #活动微服务
+  datasource:  
+    driverClassName: com.mysql.jdbc.Driver
+    url: jdbc:mysql://192.168.207.111:3306/tensquare_gathering?characterEncoding=UTF8&useSSL=false
+    username: root
+    password: root
+  jpa: 
+    database: mysql
+    show-sql: true
+#Eureka客户端配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://127.0.0.1:10086/eureka
+  instance:
+    prefer-ip-address: true  #显示指定地址ip
+    ip-address: 127.0.0.1
+    instance-id:  ${eureka.instance.ip-address}:${server.port} #eureka中显示地址

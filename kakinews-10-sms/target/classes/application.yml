@@ -1,0 +1,25 @@
+server: 
+  port: 9007
+spring: 
+  application:  
+    name: kakinews-sms #短信发送微服务
+
+  rabbitmq:
+    host: 192.168.207.111
+#eureka配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://127.0.0.1:10086/eureka/
+  instance:
+    prefer-ip-address: true #显示地址
+    lease-renewal-interval-in-seconds: 5 #拉取间隔
+    lease-expiration-duration-in-seconds: 5 #失效时间
+    instance-id: 127.0.0.1:${server.port}
+aliyun:
+  sms:
+    template_code: xx
+    sign_name: xx
+    accessKeyId: xx
+    accessKeySecret: xx
+
